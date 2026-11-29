@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title | default: "Gráinne Costigan" }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#142d32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  {% if site.google_analytics and jekyll.environment == 'production' %}
+    {% include analytics.html %}
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="Gráinne Costigan home">
+        <span class="brand-mark"><img src="/assets/images/seafever-logo.png" alt="Sea Fever logo"></span>
+        <span class="brand-name">Gráinne Costigan<span>Research · Data · Ocean</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span><b class="sr-only">Toggle navigation</b>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a>
+        <a href="/about/" {% if page.url contains "/about" %}aria-current="page"{% endif %}>About</a>
+        <a href="/cv/" {% if page.url contains "/cv" %}aria-current="page"{% endif %}>Experience</a>
+        <a href="/publications/" {% if page.url contains "/publications" %}aria-current="page"{% endif %}>Research</a>
+        <a href="/sailing/" {% if page.url contains "/sailing" %}aria-current="page"{% endif %}>Sailing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    {% unless page.url == "/" %}
+      <div class="page-heading">
+        <p class="eyebrow">Gráinne Costigan / {{ page.title | escape }}</p>
+        <h1>{{ page.title | default: "Notes & work" }}</h1>
+      </div>
+    {% endunless %}
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" href="/">Gráinne Costigan</a>
+        <p>Curiosity, rigour and a healthy appetite for the horizon.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:miniseafever@gmail.com">Get in touch</a>
+        <a href="https://github.com/twotonnetess">GitHub</a>
+      </div>
+      <small>© {{ "now" | date: "%Y" }} Gráinne Costigan</small>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const button = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#primary-nav');
+      if (!button || !nav) return;
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('is-open', !open);
+      });
+    })();
+  </script>
+</body>
+</html>
