@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Powerless Polar – Retaking the Northwest Passage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1427;--panel:#13203a;--ink:#eef2f8;--muted:#a9b6cc;--blue:#2f7be0;--amber:#e39a1c;--card:#fff;--card-ink:#34425c;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1427;--panel:#13203a;--ink:#eef2f8;--muted:#a9b6cc}}
+:root[data-theme="dark"]{--bg:#0c1427;--panel:#13203a;--ink:#eef2f8;--muted:#a9b6cc}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0}
+h2{font-size:clamp(2rem,5vw,3rem);color:var(--blue);margin-bottom:1rem}
+p{max-width:62ch;margin:0 0 1rem}
+.small{color:var(--amber);font-weight:500;font-size:.95rem;margin-bottom:.5rem}
+
+/* hero */
+.hero{padding:3.5rem 0 2rem;background:linear-gradient(#0a1020,var(--bg))}
+.hero h1{font-size:clamp(2.6rem,8.5vw,5.6rem);color:var(--blue)}
+.hero h1 span{display:block;color:var(--ink)}
+.lede{font-size:1.2rem;color:var(--muted);margin-top:1.25rem}
+.map{margin-top:2.5rem;background:var(--panel);border-radius:14px;padding:1rem}
+.map svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1rem}
+.leg{flex:1 1 240px}
+.leg b{display:block;font:700 1.9rem/1 "Barlow Condensed",Arial,sans-serif;color:var(--amber)}
+.leg span{color:var(--muted)}
+.mapimg{position:relative;border-radius:10px;overflow:hidden}
+.mapimg img{display:block;width:100%;height:auto}
+.mk{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid #fff;color:#fff;font:700 .85rem/22px "Barlow Condensed",Arial,sans-serif;text-align:center}
+.wp{list-style:none;counter-reset:w;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem 1.5rem;grid-template-columns:repeat(3,1fr)}
+.wp li{counter-increment:w;display:flex;flex-direction:column;padding-left:2rem;position:relative;font-size:.95rem}
+.wp li::before{content:counter(w);position:absolute;left:0;top:.1rem;width:1.4rem;height:1.4rem;border-radius:50%;border:2px solid var(--amber);color:var(--amber);font:700 .8rem/1.1rem "Barlow Condensed",Arial,sans-serif;text-align:center}
+.wp b{font-weight:500}.wp span{color:var(--muted)}
+.dot1{fill:none;stroke:var(--amber);stroke-width:3}
+.dot2{fill:var(--amber)}
+
+/* story */
+.cols{display:grid;gap:2.5rem;grid-template-columns:1fr 1fr}
+.quote{border-left:4px solid var(--amber);padding-left:1.25rem;font-size:1.25rem;color:var(--ink)}
+.facts{display:grid;gap:1.25rem;margin-top:2rem}
+.facts div{background:var(--panel);border-radius:10px;padding:1.1rem 1.25rem}
+.facts h3{color:var(--amber);font-size:1.5rem;margin-bottom:.3rem}
+.facts p{margin:0;color:var(--muted)}
+
+/* partners */
+.cards{display:grid;gap:1.25rem;grid-template-columns:repeat(3,1fr);margin-top:2rem}
+.card{background:var(--card);color:var(--card-ink);border-radius:22px;padding:1.6rem}
+.card h3{color:var(--amber);font-size:1.7rem;margin-bottom:.6rem}
+.card p{margin:0}
+.tag{font-size:1.35rem;margin-top:2.5rem;max-width:40ch}
+
+/* crew */
+.crew{display:grid;gap:2rem;grid-template-columns:1fr 1fr;margin-top:2rem}
+.person{background:var(--panel);border-radius:14px;overflow:hidden}
+.ph{aspect-ratio:3/2;display:grid;place-items:center;font:700 5rem "Barlow Condensed",Arial,sans-serif;color:#2a3a5c;background:#0f1a31}
+.person .t{padding:1.4rem}
+.person h3{color:var(--amber);font-size:2rem;margin-bottom:.6rem}
+.person p{color:var(--ink)}
+
+/* contact */
+.contact{text-align:center}
+.contact p{margin-left:auto;margin-right:auto}
+.btn{display:inline-block;background:var(--amber);color:#1a1204;font-weight:500;padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;margin-top:.5rem}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+footer{padding:2rem 0;color:var(--muted);text-align:center;font-size:.9rem}
+
+@media (max-width:820px){.wp{grid-template-columns:1fr 1fr}.mk{width:20px;height:20px;font-size:.7rem;line-height:16px}.cols,.crew,.cards{grid-template-columns:1fr}section{padding:3.25rem 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="small">A global first, historic expedition</div>
+    <h1>Powerless Polar <span>Retaking the Northwest Passage</span></h1>
+    <p class="lede">Two sailors. No engine. One season. An Irish expedition to cross the Northwest Passage under sail and muscle alone, a feat that has never been achieved.</p>
+
+    <div class="map">
+      <div class="mapimg">
+    <img src="map.webp" width="1400" height="933" alt="Satellite-style map of the planned route from Ireland past Nuuk, Greenland, through the Canadian Arctic to Alaska">
+    <span class="mk" style="left:98.6%;top:56.4%" aria-hidden="true">1</span>
+    <span class="mk" style="left:71.7%;top:43.0%" aria-hidden="true">2</span>
+    <span class="mk" style="left:57.6%;top:33.7%" aria-hidden="true">3</span>
+    <span class="mk" style="left:26.7%;top:34.2%" aria-hidden="true">4</span>
+    <span class="mk" style="left:7.7%;top:24.4%" aria-hidden="true">5</span>
+    <span class="mk" style="left:7.8%;top:44.2%" aria-hidden="true">6</span></div>
+      <div class="legend">
+        <div class="leg"><b>Leg 1 · 2,690 km</b><span>Ireland to Greenland, May to August 2026</span></div>
+        <div class="leg"><b>Leg 2 · 5,000 km</b><span>Greenland to Alaska through northern Canada, May to September 2028</span></div>
+      </div>
+      <ol class="wp"><li><b>Leaving Dublin</b><span>53.35° N, 6.26° W</span></li><li><b>Nuuk</b><span>64°10′36″ N, 51°44′10″ W</span></li><li><b>Entering the passage, Baffin Bay</b><span>74.20° N, 80.75° W</span></li><li><b>Exiting the passage</b><span>71.35° N, 126.28° W</span></li><li><b>Bering Strait</b><span>66.15° N, 169.52° W</span></li><li><b>Arrival</b><span>53.45° N, 130.17° W</span></li></ol>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap cols">
+    <div>
+      <h2>The passage</h2>
+      
+      <p>In 1853, Irish explorer Robert McClure and his crew became the first to navigate the Northwest Passage. It took three years, and they abandoned their ship and covered part of the route on foot.</p>
+      <p>Today it is still one of the most challenging and inhospitable maritime environments in the world. Unpredictable weather, sub-zero temperatures, polar bears and shifting ice floes have given it a long history of disastrous expeditions.</p>
+      <p>Nobody has completed it under sail alone in a single season. We intend to.</p>
+    </div>
+
+    <div>
+  <img
+    class="passage-photo"
+    src="/assets/images/the-arctic-regions-showing-the-north-west-passage-as-determined-by-cap-r-mcclure-db6507-640.jpg"
+    alt="Ice-covered waters in the Northwest Passage"
+    loading="lazy"
+  >
+    
+      <p class="quote">First ever non-assisted, zero-engine expedition. 100% wind and muscle powered by a double-handed mixed crew.</p>
+      <div class="facts">
+        <div><h3>No engine</h3><p>A non-powered vessel, start to finish.</p></div>
+        <div><h3>One season</h3><p>The full passage completed in a single sailing season.</p></div>
+        <div><h3>Two sailors</h3><p>A double-handed, mixed crew from Ireland and Italy.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partners" class="partner-section">
+  <div class="wrap">
+    <div class="small">Partner with us</div>
+    <h2>Be part of the story</h2>
+    <p>We are looking for partners and sponsors for two stages of storytelling and brand exposure: Ireland to Greenland, then the passage west through northern Canada.</p>
+    <div class="cards">
+      <div class="card"><h3>Seafaring heritage</h3><p>Irish trade and exploration were built on the sea. This voyage honours that connection against extreme northern ocean elements.</p></div>
+      <div class="card"><h3>Zero carbon</h3><p>An unassisted, fuel-free voyage powered purely by nature matches modern commitments to environmental sustainability.</p></div>
+      <div class="card"><h3>Global PR and media</h3><p>A genuine world-first gives international press, documentary film and brand marketing a story worth telling.</p></div>
+    </div>
+    <p class="tag">A story about honouring heritage, history and nature, with the ambition and bravery to preserve it for the next generation.</p>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="wrap">
+    <div class="small">The crew</div>
+    <h2>Gráinne and Nicolò</h2>
+    <div class="crew">
+      <div class="person">
+      
+
+        <img class="ph" src="../../assets/images/grainne.webp" alt="Gráinne on the bow of her Mini 6.50 on the transatlantic finish line." loading="lazy">
+        <div class="t">
+          <h3>Gráinne Costigan</h3>
+          <p>In 2025, Gráinne became the first Irish woman to sail solo across the Atlantic. She started out sailing dinghies in Dublin Bay, and solo offshore sailing was a dream from a young age.</p>
+          <p>Now based in Barcelona, she combines a career as a data scientist with offshore racing. She is a passionate advocate for diversity and representation in sailing, believing visible role models and accessible pathways are key to the sport's future.</p>
+        </div>
+      </div>
+      <div class="person">
+        <img class="ph" src="../../assets/images/nicolo_on_bow.png" alt="Nicolò at sea on the the bow of her Mini 6.50." loading="lazy">
+        <div class="t">
+          <h3>Nicolò Gamenara</h3>
+          <p>Mini Transat 2025 veteran, born in Liguria by the sea. He loves everything to do with the sea and the wilderness, and struggles with anything in between. He has spent 15 years working, adventuring and racing across the Atlantic, the Mediterranean and the North Sea.</p>
+          <p>A passionate cinephile and a reader of novels, as long as they are old enough for his taste. His foundations are in the past, but his sight is always on new adventures.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>We would love to tell you more about the project and explore whether there is an opportunity to work together.</p>
+    <a class="btn" href="mailto:nwpowerless@gmail.com">Get in touch</a>
+  </div>
+</section>
+
+<footer>Powerless Polar · Gráinne Costigan and Nicolò Gamenara</footer>
+</body>
+</html>
