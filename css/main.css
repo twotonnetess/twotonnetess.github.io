@@ -1,13 +1,13 @@
 /* Editorial / adventurous design system */
 :root {
   --ink: #172d31;
-  --ink-soft: #415458;
-  --sea: #1c5960;
-  --sea-deep: #142f35;
-  --teal: #8eb6ad;
-  --sand: #e7dfd1;
+  --ink-soft: #292D29;
+  --sea: #142f35;
+  --sea-deep: #0f2327;
+  --sagegreen: #A6B49A;
+  --sand: #C9C4B8;
   --paper: #f7f5ef;
-  --white: #fffefa;
+  --white: #FAF9F4;
   --line: rgba(23,45,49,.16);
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
@@ -208,3 +208,11 @@ p { color:var(--ink-soft); }
     height: 180px;
   }
 }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+           gap:1rem; list-style:none; padding:0; }
+.gallery img { width:100%; height:auto; border-radius:6px; }
+.video { margin: 2rem 0 5rem; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%;
+                      border: 0; border-radius: 8px; }
+.video figcaption { margin-top: .5rem; font-size: .9rem; opacity: .8; }
