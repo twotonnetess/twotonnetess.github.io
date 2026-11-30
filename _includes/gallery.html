@@ -1,0 +1,10 @@
+<ul class="gallery">
+{% for s in site.data.sailing_slides %}
+  <li>
+    <a href="/sailing/images/{{ s.file }}" class="glightbox" data-gallery="slides">
+      <img src="/sailing/images/thumbs/{{ s.file }}" alt="{{ s.alt }}"
+           width="800" height="450" loading="lazy" decoding="async">
+    </a>
+  </li>
+{% endfor %}
+</ul>

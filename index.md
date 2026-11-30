@@ -48,7 +48,7 @@ description: Data scientist, astrophysicist and offshore sailor.
   <div class="now-grid">
     <div><span class="stat-number">2025</span><h3>Mini Transat</h3><p>Completed the solo transatlantic race in a Mini 6.50.</p></div>
     <div><span class="stat-number">PhD</span><h3>Astronomy</h3><p>Research into accretion variability in young stellar objects.</p></div>
-    <div><span class="stat-number">Data</span><h3>Applied science</h3><p>Turning complex datasets into practical insight and decisions.</p></div>
+    <div><span class="stat-number">Data</span><h3>Applied science</h3><p>Turning complex datasets into practical insight and decisions across industry.</p></div>
   </div>
 </section>
 
