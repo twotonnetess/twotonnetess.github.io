@@ -246,7 +246,7 @@ img.ph{
 .pp-route .solid { fill:#f0a31b; }
 .pp-route .ring { fill:#0b2340; stroke:#f0a31b; stroke-width:3; }
 .pp-armed .pp-route circle { opacity:0; }
-.pp-play .pp-route circle { opacity:1; animation:pp-dot .5s ease backwards; animation-delay:calc(var(--i) * 45ms + .2s); }
+.pp-play .pp-route circle { opacity:1; animation:pp-dot .5s ease backwards; animation-delay:calc(var(--i) * 90ms + .2s); }
 @keyframes pp-dot { from { opacity:0; } }
 .pp-mk { position:absolute; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:50%; background:var(--paper); color:var(--ink); font:700 11px/26px var(--sans); text-align:center; box-shadow:0 0 0 3px rgba(15,35,39,.55); }
 .pp-legs { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:36px; }
